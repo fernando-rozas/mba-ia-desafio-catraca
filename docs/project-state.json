@@ -1,6 +1,6 @@
 {
   "project": "Catraca",
-  "updatedAt": "2026-12-21T14:42:00-03:00",
+  "updatedAt": "2026-12-21T14:54:00-03:00",
   "waves": [
     { "wave": 1, "mode": "sequential", "features": ["F01"] },
     { "wave": 2, "mode": "sequential", "features": ["F02"] },
@@ -57,11 +57,11 @@
     "F06": {
       "name": "Cancelamento Irreversível de Evento e Estorno",
       "wave": 5,
-      "status": "pending",
+      "status": "completed",
       "spec": "docs/features/F06-event-cancellation/spec.md",
       "plan": "docs/features/F06-event-cancellation/plan.md",
       "contract": "docs/features/F06-event-cancellation/contract.md",
-      "latestReport": null
+      "latestReport": "docs/features/F06-event-cancellation/reports/eval-20261221-175204.md"
     }
   }
 }
