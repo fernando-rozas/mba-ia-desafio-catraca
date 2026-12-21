@@ -10,6 +10,10 @@ import {
   requirePartnerApiKey
 } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
+import {
+  createCheckinRouter,
+  registerCheckinExtensions
+} from './modules/checkin/routes.js';
 import { registerStorefrontPurchaseSlot } from './modules/events/extensions.js';
 import { createEventsRouter } from './modules/events/routes.js';
 import { createPurchasesRouter } from './modules/purchases/routes.js';
@@ -37,9 +41,11 @@ export function createApp(): Express {
   app.use('/api/partner', requirePartnerApiKey);
 
   registerStorefrontPurchaseSlot(renderStorefrontPurchaseSlot);
+  registerCheckinExtensions();
 
   app.use(createEventsRouter());
   app.use(createPurchasesRouter());
+  app.use(createCheckinRouter());
 
   app.use((req: Request, res: Response) => {
     if (req.path.startsWith('/api/')) {
