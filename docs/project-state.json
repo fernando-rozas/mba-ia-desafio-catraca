@@ -1,6 +1,6 @@
 {
   "project": "Catraca",
-  "updatedAt": "2026-12-21T14:31:00-03:00",
+  "updatedAt": "2026-12-21T14:42:00-03:00",
   "waves": [
     { "wave": 1, "mode": "sequential", "features": ["F01"] },
     { "wave": 2, "mode": "sequential", "features": ["F02"] },
@@ -48,11 +48,11 @@
     "F05": {
       "name": "Check-in e Painel do Evento",
       "wave": 4,
-      "status": "pending",
+      "status": "completed",
       "spec": "docs/features/F05-checkin-dashboard/spec.md",
       "plan": "docs/features/F05-checkin-dashboard/plan.md",
       "contract": "docs/features/F05-checkin-dashboard/contract.md",
-      "latestReport": null
+      "latestReport": "docs/features/F05-checkin-dashboard/reports/eval-20261221-174027.md"
     },
     "F06": {
       "name": "Cancelamento Irreversível de Evento e Estorno",
