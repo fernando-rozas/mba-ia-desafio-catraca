@@ -5,10 +5,7 @@ import express, {
   type Request,
   type Response
 } from 'express';
-import {
-  attachCurrentUser,
-  requirePartnerApiKey
-} from './modules/auth/middleware.js';
+import { attachCurrentUser } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import {
   createCheckinRouter,
@@ -16,6 +13,7 @@ import {
 } from './modules/checkin/routes.js';
 import { registerStorefrontPurchaseSlot } from './modules/events/extensions.js';
 import { createEventsRouter } from './modules/events/routes.js';
+import { createPartnerRouter } from './modules/partner/routes.js';
 import { createPurchasesRouter } from './modules/purchases/routes.js';
 import { renderStorefrontPurchaseSlot } from './modules/purchases/views.js';
 import { AppError } from './shared/errors.js';
@@ -25,20 +23,21 @@ export function createApp(): Express {
   const app = express();
 
   app.disable('x-powered-by');
-  app.use(cookieParser());
-  app.use(express.urlencoded({ extended: false }));
-  app.use(express.json());
 
   app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({ status: 'ok' });
   });
 
+  // Partner API runs requirePartnerApiKey BEFORE body parsers so missing/invalid
+  // X-Api-Key always returns 401 {"error":"unauthorized"}, even on malformed payloads.
+  app.use('/api/partner', createPartnerRouter());
+
+  app.use(cookieParser());
+  app.use(express.urlencoded({ extended: false }));
+  app.use(express.json());
   app.use(attachCurrentUser);
 
   app.use(createAuthRouter());
-
-  // Protect partner API namespace at the platform boundary (endpoints added in F04)
-  app.use('/api/partner', requirePartnerApiKey);
 
   registerStorefrontPurchaseSlot(renderStorefrontPurchaseSlot);
   registerCheckinExtensions();
