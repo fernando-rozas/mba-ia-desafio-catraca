@@ -261,6 +261,92 @@ export function renderLayout(options: LayoutOptions): string {
       background: #dbeafe;
       color: #1e40af;
     }
+    .badge-status-draft {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .badge-status-published {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .badge-status-cancelled {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inline-action-form {
+      display: inline;
+      margin: 0;
+    }
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .event-card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .event-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .event-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+    .event-meta dt {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .event-meta dd {
+      margin: 2px 0 0;
+      font-weight: 500;
+    }
+    .event-action-slot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .sold-out-label {
+      display: inline-block;
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 700;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
     .muted {
       color: var(--muted);
     }
