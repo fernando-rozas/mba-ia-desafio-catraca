@@ -7,6 +7,10 @@ import express, {
 } from 'express';
 import { attachCurrentUser } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
+import {
+  createCheckinRouter,
+  registerCheckinExtensions
+} from './modules/checkin/routes.js';
 import { registerStorefrontPurchaseSlot } from './modules/events/extensions.js';
 import { createEventsRouter } from './modules/events/routes.js';
 import { createPartnerRouter } from './modules/partner/routes.js';
@@ -36,9 +40,11 @@ export function createApp(): Express {
   app.use(createAuthRouter());
 
   registerStorefrontPurchaseSlot(renderStorefrontPurchaseSlot);
+  registerCheckinExtensions();
 
   app.use(createEventsRouter());
   app.use(createPurchasesRouter());
+  app.use(createCheckinRouter());
 
   app.use((req: Request, res: Response) => {
     if (req.path.startsWith('/api/')) {

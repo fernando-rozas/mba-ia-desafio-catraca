@@ -303,6 +303,40 @@ export function renderLayout(options: LayoutOptions): string {
       flex: 1 1 240px;
       max-width: 320px;
     }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+    .dashboard-metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .dashboard-metric dt {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dashboard-value {
+      margin: 4px 0 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .checkin-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .checkin-form-field {
+      flex: 1 1 240px;
+      max-width: 320px;
+      margin-bottom: 0;
+    }
     .page-header {
       display: flex;
       align-items: flex-start;
