@@ -1,0 +1,67 @@
+{
+  "project": "Catraca",
+  "updatedAt": "2026-12-21T11:45:00-03:00",
+  "waves": [
+    { "wave": 1, "mode": "sequential", "features": ["F01"] },
+    { "wave": 2, "mode": "sequential", "features": ["F02"] },
+    { "wave": 3, "mode": "sequential", "features": ["F03"] },
+    { "wave": 4, "mode": "parallel", "features": ["F04", "F05"] },
+    { "wave": 5, "mode": "sequential", "features": ["F06"] }
+  ],
+  "features": {
+    "F01": {
+      "name": "Plataforma, Banco de Dados, Auth e Controle de Acesso",
+      "wave": 1,
+      "status": "pending",
+      "spec": "docs/features/F01-auth-access/spec.md",
+      "plan": "docs/features/F01-auth-access/plan.md",
+      "contract": "docs/features/F01-auth-access/contract.md",
+      "latestReport": null
+    },
+    "F02": {
+      "name": "Gestão de Eventos e Vitrine Pública",
+      "wave": 2,
+      "status": "pending",
+      "spec": "docs/features/F02-events-catalog/spec.md",
+      "plan": "docs/features/F02-events-catalog/plan.md",
+      "contract": "docs/features/F02-events-catalog/contract.md",
+      "latestReport": null
+    },
+    "F03": {
+      "name": "Motor de Compras, Concorrência e Gateway Simulado",
+      "wave": 3,
+      "status": "pending",
+      "spec": "docs/features/F03-purchases-gateway/spec.md",
+      "plan": "docs/features/F03-purchases-gateway/plan.md",
+      "contract": "docs/features/F03-purchases-gateway/contract.md",
+      "latestReport": null
+    },
+    "F04": {
+      "name": "API de Parceiros",
+      "wave": 4,
+      "status": "pending",
+      "spec": "docs/features/F04-partner-api/spec.md",
+      "plan": "docs/features/F04-partner-api/plan.md",
+      "contract": "docs/features/F04-partner-api/contract.md",
+      "latestReport": null
+    },
+    "F05": {
+      "name": "Check-in e Painel do Evento",
+      "wave": 4,
+      "status": "pending",
+      "spec": "docs/features/F05-checkin-dashboard/spec.md",
+      "plan": "docs/features/F05-checkin-dashboard/plan.md",
+      "contract": "docs/features/F05-checkin-dashboard/contract.md",
+      "latestReport": null
+    },
+    "F06": {
+      "name": "Cancelamento Irreversível de Evento e Estorno",
+      "wave": 5,
+      "status": "pending",
+      "spec": "docs/features/F06-event-cancellation/spec.md",
+      "plan": "docs/features/F06-event-cancellation/plan.md",
+      "contract": "docs/features/F06-event-cancellation/contract.md",
+      "latestReport": null
+    }
+  }
+}
