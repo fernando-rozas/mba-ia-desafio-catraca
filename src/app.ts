@@ -8,6 +8,10 @@ import express, {
 import { attachCurrentUser } from './modules/auth/middleware.js';
 import { createAuthRouter } from './modules/auth/routes.js';
 import {
+  createCancellationRouter,
+  registerCancellationExtension
+} from './modules/cancellation/routes.js';
+import {
   createCheckinRouter,
   registerCheckinExtensions
 } from './modules/checkin/routes.js';
@@ -41,10 +45,12 @@ export function createApp(): Express {
 
   registerStorefrontPurchaseSlot(renderStorefrontPurchaseSlot);
   registerCheckinExtensions();
+  registerCancellationExtension();
 
   app.use(createEventsRouter());
   app.use(createPurchasesRouter());
   app.use(createCheckinRouter());
+  app.use(createCancellationRouter());
 
   app.use((req: Request, res: Response) => {
     if (req.path.startsWith('/api/')) {
