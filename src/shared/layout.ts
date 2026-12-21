@@ -273,6 +273,36 @@ export function renderLayout(options: LayoutOptions): string {
       background: var(--danger-bg);
       color: var(--danger);
     }
+    .badge-ticket-pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .badge-ticket-confirmed {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .badge-ticket-declined {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .badge-ticket-cancelled {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .badge-ticket-refunded {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+    .purchase-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .purchase-form-field {
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
     .page-header {
       display: flex;
       align-items: flex-start;
